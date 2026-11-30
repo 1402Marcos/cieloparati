@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para ti, Raquelita</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#070a1f;--bg2:#1a1340;--card:rgba(16,18,48,.55);--tx:#f4efff;--sub:#a9a3c9;--ac:#e6c58f;--star:255,246,228;--bd:rgba(230,197,143,.22);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 80% 0%,var(--bg2),var(--bg) 70%);color:var(--tx);font:18px/1.6 "Cormorant Garamond",Georgia,serif}
+.mw{position:fixed;inset:-20%;z-index:0;background:linear-gradient(115deg,transparent 35%,rgba(170,150,255,.09) 50%,transparent 65%);filter:blur(30px);pointer-events:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:34px 20px 48px}
+.top{text-align:center;margin-bottom:22px}
+.hi{font:italic 500 38px/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.small{font:500 11px/1.6 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sub);margin-top:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:28px 24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:in 1s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lbl{font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin-bottom:16px}
+.msg{font-size:27px;line-height:1.3;margin:0 0 20px;font-weight:600}
+.orn{color:var(--ac);text-align:center;margin:0 0 18px;letter-spacing:.6em;font-size:12px}
+.v{font-style:italic;font-size:20px;margin:0 0 20px;text-align:center}
+.v b{display:block;font:500 11px Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-top:6px}
+.note,.sky{font:400 14px/1.6 Inter,system-ui,sans-serif;color:var(--sub);margin:0}
+.sky{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+.note b,.sky b{color:var(--ac);font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+button{font:500 14px Inter,system-ui,sans-serif;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:11px 17px;cursor:pointer}
+button:active{transform:scale(.97)}
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(7,10,31,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .9s}
+.ov.on{opacity:1;pointer-events:auto}
+.ovc{text-align:center;max-width:420px;width:100%;max-height:100%;overflow-y:auto}.ovc .msg{font-size:26px}
+.env{font-size:64px;color:var(--ac);margin-bottom:14px;animation:b2 3s ease-in-out infinite}
+@keyframes b2{50%{transform:translateY(-8px)}}
+.orb{width:90px;height:90px;border-radius:50%;margin:8px auto 14px;background:radial-gradient(circle,var(--ac),transparent 70%);animation:b 10s ease-in-out infinite}
+@keyframes b{0%{transform:scale(.6)}40%{transform:scale(1.25)}100%{transform:scale(.6)}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 18px;border-radius:16px;font:15px/1.4 Inter,system-ui,sans-serif;max-width:88%;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none}
+#toast.on{opacity:1}
+.inp{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;font:16px Inter,system-ui,sans-serif;color:var(--tx);background:transparent;border:1px solid var(--bd);border-radius:999px;padding:11px 16px;outline:none}
+input:focus{border-color:var(--ac)}
+.foot{text-align:center;font:italic 21px "Cormorant Garamond",Georgia,serif;margin-top:30px;color:var(--ac)}
+</style></head><body>
+<div class="mw"></div><canvas id="c"></canvas>
+<div id="env" class="ov on"><div class="ovc"><div class="env">✉</div><p class="msg">Marcos dejó algo del cielo para ti</p><button id="eo">Abrir ✦</button></div></div>
+<div id="toast"></div>
+<main>
+<div class="top"><h1 class="hi" id="hi"></h1><div class="small" id="moon"></div></div>
+<div class="card" id="card"></div>
+<div class="row"><button id="bw">Otra palabra</button></div><p class="small" id="lim" style="text-align:center;margin-top:14px;text-transform:none;letter-spacing:.04em;font-size:13px"></p>
+<p class="foot" id="foot"></p>
+</main>
+<script>
+const CFG={para:"Raquelita",de:"Marcos"};
+/* 8 temas × 6 aperturas × 7 ideas × 6 cierres = 2.016 mensajes distintos, entregados en orden fijo: 10 por día, sin repetir en 201 días. */
+const T=[
+{a:["Hoy no hace falta ver toda la escalera.","{n}, empieza por lo pequeño.","Un paso a la vez es más que suficiente.","No te apures, el camino también enseña.","Mira lo que ya has avanzado.","Cada día cuenta, aunque no lo parezca."],
+b:["Lo pequeño, repetido cada día, termina volviéndose enorme.","Quien camina despacio pero no se detiene llega más lejos de lo que imagina.","No tienes que hacerlo todo hoy, solo lo siguiente que esté a tu alcance.","Cada intento suma, aunque todavía no se note.","Las grandes metas se construyen con mañanas comunes.","Tu ritmo es el correcto para tu propio camino.","Avanzar un poco cada día vale más que esperar el momento perfecto."],
+c:["Yo creo en tu paso.","Sigue, que vas bien.","Y aquí estaré aplaudiendo cada avance.","Confía en el proceso.","Hoy ya cuenta.","Estás más cerca de lo que piensas."],
+v:[["Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.","Proverbios 16:3"],["Lámpara es a mis pies tu palabra, y lumbrera a mi camino.","Salmo 119:105"]],
+n:"El cerebro crea hábitos por repetición: un paso diario pesa más que un gran esfuerzo ocasional."},
+{a:["Lo que haces tiene más valor del que crees.","{n}, tu esfuerzo no pasa desapercibido.","Hoy es buen día para dar lo mejor de ti.","Pon tu corazón en lo que haces.","Trabajar con propósito lo cambia todo.","Lo que siembras hoy lo cosechas después."],
+b:["Cada tarea hecha con cuidado construye la persona que quieres ser.","Los resultados llegan a quienes siguen apareciendo, incluso en los días lentos.","No necesitas hacerlo perfecto, necesitas hacerlo con ganas y constancia.","Tu talento crece cada vez que te atreves a intentarlo otra vez.","Elige lo más importante del día y hazlo bien; lo demás puede esperar.","Detrás de cada logro hay días en los que nadie aplaudía.","Cuando haces tu parte con honestidad, ya estás ganando, sin importar el resultado de hoy."],
+c:["Vas a llegar lejos.","Tu trabajo habla bien de ti.","Confío en lo que eres capaz de lograr.","Todo esfuerzo tiene su cosecha.","Sigue construyendo.","Se nota tu dedicación."],
+v:[["Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.","Colosenses 3:23"],["Confirma, pues, sobre nosotros la obra de nuestras manos.","Salmo 90:17"]],
+n:"Notar pequeños avances en tu trabajo es uno de los motores de motivación más potentes."},
+{a:["Descansar también es avanzar.","{n}, hoy permítete respirar.","No tienes que poder con todo.","Una mente tranquila trabaja mejor.","Date permiso de parar un momento.","Hoy tu única tarea es cuidarte un poco."],
+b:["Cuando cuidas tu descanso, tu cuerpo y tu mente te lo agradecen mañana.","No es debilidad detenerse: es la forma de volver con más fuerza.","El mundo puede esperar unos minutos mientras recuperas tu energía.","Un buen sueño y un rato de calma arreglan más cosas de las que parece.","Tu paz vale más que cualquier prisa.","Cuidarte no es egoísmo, es la base de todo lo que haces.","Una pausa a tiempo evita muchos cansancios y devuelve las ganas de seguir."],
+c:["Mereces esa pausa.","Respira hondo.","Mañana será otro día.","Hoy descansa sin culpa.","Te lo has ganado.","Cuídate mucho."],
+v:[["Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.","Mateo 11:28"],["En lugares de delicados pastos me hará descansar; junto a aguas de reposo me pastoreará.","Salmo 23:2"]],
+n:"Dormir bien consolida lo aprendido y ayuda a regular las emociones."},
+{a:["Eres valiosa tal como eres.","{n}, ten presente esto.","Hay algo único en ti.","Tu manera de ser deja huella.","Mírate con cariño hoy.","Nunca subestimes lo que aportas."],
+b:["Tu valor no depende de lo que logres ni de lo que otros opinen.","Hay personas que se sienten mejor solo por haberte conocido.","Eres capaz de más de lo que a veces te permites creer.","Tu luz es tuya, y nadie puede apagarla si no se lo permites.","Trátate con la ternura con la que tratas a quienes quieres.","Lo que te hace diferente es justo lo que te hace brillar.","Tu manera de tratar a los demás ya dice mucho de quién eres."],
+c:["Eres un regalo.","Y yo me alegro de conocerte.","Eso no cambia nunca.","Cree en ti, que yo ya lo hago.","Brilla sin miedo.","Eres mucho más de lo que ves."],
+v:[["Te alabaré; porque formidables, maravillosas son tus obras.","Salmo 139:14"],["No temas, porque yo te redimí; te puse nombre, mío eres tú.","Isaías 43:1"]],
+n:"La autocompasión se asocia con más motivación y menos ansiedad que la autocrítica."},
+{a:["Equivocarse también es avanzar.","{n}, no te castigues por lo que no salió.","Los tropiezos enseñan.","Hoy puedes empezar de nuevo.","Lo que no salió bien tiene algo que enseñarte.","No hay fracaso cuando hay aprendizaje."],
+b:["Cada error es una lección con otro nombre y te deja más sabia.","Nadie aprende a caminar sin caerse un par de veces.","Tu cerebro aprende más corrigiendo un fallo que acertando a la primera.","Lo importante no es no caer, sino volver a levantarte con más claridad.","Las personas que más logran son las que más veces lo intentaron.","Un mal día no define tu camino.","Cada vez que lo intentas de nuevo, ya eres mejor que ayer."],
+c:["Sigue intentando.","Estás aprendiendo.","Eso también es crecer.","Vas por buen camino.","Mañana será mejor.","Todo suma."],
+v:[["No nos cansemos, pues, de hacer bien; porque a su tiempo segaremos, si no desmayamos.","Gálatas 6:9"],["Por la misericordia de Jehová no hemos sido consumidos… nuevas son cada mañana.","Lamentaciones 3:22-23"]],
+n:"Aprendemos más al corregir un error que al acertar a la primera."},
+{a:["Busca hoy algo que agradecer.","{n}, regálate una sonrisa hoy.","La alegría está en lo sencillo.","Hoy hay algo bueno esperándote.","Celebra lo pequeño.","Hoy el mundo tiene algo bonito para ti."],
+b:["Quien aprende a ver lo bueno, lo encuentra por todas partes.","Un café tranquilo, una canción, un cielo bonito: ahí también está la vida.","Agradecer entrena a tu mente a notar lo que sí funciona.","Reír de vez en cuando es medicina para el alma.","Los momentos simples son los que más se recuerdan después.","La felicidad se construye con pequeños instantes vividos con ganas.","A veces basta con detenerte a mirar el cielo para que algo se acomode por dentro."],
+c:["Disfrútalo.","Te lo mereces.","Que hoy te sonría la vida.","Vívelo con calma.","Qué bonito verte feliz.","Disfruta lo que viene."],
+v:[["Este es el día que hizo Jehová; nos gozaremos y alegraremos en él.","Salmo 118:24"],["El corazón alegre constituye buen remedio.","Proverbios 17:22"]],
+n:"Practicar gratitud entrena la atención hacia lo bueno y mejora el ánimo con el tiempo."},
+{a:["Ser valiente no es no tener miedo.","{n}, hoy puedes con más de lo que crees.","El miedo es normal, pero no es el jefe.","Atrévete a dar un paso aunque tiemble.","Lo que quieres está al otro lado del miedo.","Cada paso valiente te acerca a tus sueños."],
+b:["Lo importante es dar el paso aunque sientas nervios.","Cada vez que lo haces con miedo, tu valentía crece un poco más.","Has superado días difíciles antes y aquí sigues, más fuerte.","No tienes que estar lista para empezar, solo decidida.","Los sueños suelen esperar justo después de una pequeña dosis de coraje.","Tienes una fuerza que a veces olvidas que va contigo.","El coraje no siempre ruge; a veces es una voz tranquila que dice: mañana lo intento otra vez."],
+c:["Tú puedes.","Aquí estoy contigo.","Hazlo con el corazón.","Hoy es tu día.","Eres más fuerte de lo que crees.","Eso también es valentía."],
+v:[["Esfuérzate y sé valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo.","Josué 1:9"],["Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio.","2 Timoteo 1:7"]],
+n:"Afrontar un miedo poco a poco reduce su intensidad con la práctica."},
+{a:["No estás sola en nada.","{n}, pase lo que pase, cuentas conmigo.","Todo va a estar bien.","Lo mejor todavía está por llegar.","Hay mucha gente que te quiere.","Siempre habrá una luz que te encuentre."],
+b:["A veces el camino se ve largo, pero siempre hay alguien caminando a tu lado.","Lo que hoy parece pesado mañana será una historia que contarás con orgullo.","La esperanza es creer que lo bueno viene y seguir trabajando para recibirlo.","Las personas que se apoyan unas en otras llegan más lejos que las que van solas.","Dios tiene preparados días hermosos para ti.","Tu futuro guarda cosas buenas que todavía no imaginas.","No tienes que cargar sola con todo: hay manos dispuestas a ayudarte."],
+c:["Cuenta conmigo siempre.","Confía.","Esto también pasará.","Lo bueno viene.","Te acompaño desde aquí.","Aquí tienes a un amigo."],
+v:[["Porque yo sé los pensamientos que tengo acerca de vosotros… pensamientos de paz, y no de mal, para daros el fin que esperáis.","Jeremías 29:11"],["Mejores son dos que uno… si cayeren, el uno levantará a su compañero.","Eclesiastés 4:9-10"]],
+n:"Sentirte acompañada reduce la respuesta de estrés del cuerpo."}];
+const SK=["Los átomos de tu cuerpo, como el carbono y el hierro, se forjaron dentro de estrellas. Eres, literalmente, polvo de estrellas.","La luz de algunas estrellas viajó cientos de años hasta tus ojos. La luz a veces tarda, pero llega.","Una estrella fugaz suele ser un granito de polvo ardiendo en la atmósfera. Algo pequeño puede iluminar todo el cielo.","Las lluvias de estrellas ocurren cuando la Tierra cruza la estela de polvo de un cometa.","La Luna siempre tiene la mitad iluminada; solo cambia cuánto vemos de ella.","La Vía Láctea tiene más de cien mil millones de estrellas, y ninguna es como tú.","Aunque la noche sea larga, la Tierra sigue girando y el amanecer vuelve siempre.","La noche sin Luna es la mejor para ver estrellas: la oscuridad las hace brillar más.","La luz del Sol tarda unos 8 minutos en llegar. Lo bueno a veces tarda, pero llega.","Una nebulosa es una nube de gas y polvo donde nacen estrellas: de lo que parece vacío nace luz.","El Salmo 147:4 dice que Dios cuenta las estrellas y a todas llama por su nombre."];
+const $=id=>document.getElementById(id);
+const NT=T.length,NA=T[0].a.length,NB=T[0].b.length,NC=T[0].c.length,NM=NT*NA*NB*NC;
+function mk(s){const i=(s*11)%NM,h=T[i%NT],r=Math.floor(i/NT),v=h.v[s%2];return[(h.a[r%NA]+" "+h.b[Math.floor(r/NA)%NB]+" "+h.c[Math.floor(r/(NA*NB))]).replace(/\{n\}/g,CFG.para),v[0],v[1],h.n,SK[s%SK.length]];}
+function show(e,l){const c=$("card");c.innerHTML="";const h=document.createElement("div");h.className="lbl";h.textContent=l;
+const m=document.createElement("p");m.className="msg";m.textContent=e[0];
+const o=document.createElement("p");o.className="orn";o.textContent="✦ ✦ ✦";
+const v=document.createElement("div");v.className="v";v.textContent="“"+e[1]+"”";const r=document.createElement("b");r.textContent=e[2];v.appendChild(r);
+const n=document.createElement("p");n.className="note";n.innerHTML="<b>Para tu mente:</b> ";n.appendChild(document.createTextNode(e[3]));
+const k=document.createElement("p");k.className="sky";k.innerHTML="<b>Del cielo:</b> ";k.appendChild(document.createTextNode(e[4]));
+const ex=document.createElement("div");ex.style.display="none";ex.append(n,k);
+const tg=document.createElement("button");tg.textContent="Más ✦";tg.onclick=()=>{const s=ex.style.display==="none";ex.style.display=s?"block":"none";tg.textContent=s?"Menos":"Más ✦";};
+c.append(h,m,o,v,tg,ex);c.style.animation="none";void c.offsetWidth;c.style.animation="";}
+const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];let tt;
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200);}
+$("hi").textContent="Hola, "+CFG.para;$("foot").textContent="Con cariño, "+CFG.de;
+const P=((((Date.now()/864e5-10962.76)%29.530588853)+29.530588853)%29.530588853)/29.530588853;
+const MN=["Luna nueva","Luna creciente","Cuarto creciente","Luna gibosa creciente","Luna llena","Luna gibosa menguante","Cuarto menguante","Luna menguante"];const mi=Math.round(P*8)%8;
+$("moon").textContent=MN[mi]+" · "+Math.round((1-Math.cos(6.2832*P))/2*100)+"% iluminada";
+const MAXD=10;let Q=null;try{Q=JSON.parse(localStorage.getItem("q"))}catch(e){}
+function sv(){try{localStorage.setItem("q",JSON.stringify(Q))}catch(e){}}
+function mkq(n){return{d:day,n,e:mk(day*MAXD+n-1),l:n==1?"Tu mensaje de hoy":"Otra palabra para ti"};}
+if(!Q||Q.d!==day||!(Q.n>=1&&Q.n<=MAXD)){Q=mkq(1);sv();}
+function ui(){show(Q.e,Q.l);const left=MAXD-Q.n;$("bw").style.display=left>0?"":"none";$("lim").textContent=left>0?"Hoy te quedan "+left+(left==1?" palabra más":" palabras más"):"Ya recibiste tus "+MAXD+" palabras de hoy. Vuelve mañana ✦";}
+$("bw").onclick=()=>{if(Q.n>=MAXD)return;Q=mkq(Q.n+1);sv();ui();window.scrollTo({top:0,behavior:"smooth"});};
+ui();
+$("eo").onclick=()=>{$("env").classList.remove("on");try{sessionStorage.setItem("op","1")}catch(e){}};
+try{if(sessionStorage.getItem("op"))$("env").classList.remove("on");}catch(e){}
+const cv=$("c"),x=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let W,H,S=[],MT=[],RP=[],SM=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.floor(W*H/4500),nb=Math.max(14,Math.floor(n/14));
+S=Array.from({length:n},(_,i)=>{const b=i<nb;return{x:Math.random()*W,y:Math.random()*H,r:b?1.3+Math.random()*.9:.4+Math.random()*.7,b,p:Math.random()*6.3,v:b?.025+Math.random()*.04:.015+Math.random()*.05,c:["255,250,240","200,220,255","255,225,190"][Math.floor(Math.random()*3)],dx:b?.06:.02+Math.random()*.03};});}
+addEventListener("resize",rs);rs();
+addEventListener("pointerdown",e=>{if(e.target.closest("button,a"))return;RP.push({x:e.clientX,y:e.clientY,r:0});});
+function spawn(){const sp=1.5+Math.random()*1.1,a=2.55+Math.random()*.2;
+MT.push({x:W*.45+Math.random()*W*.65,y:-20+Math.random()*H*.3,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:110+Math.random()*90,w:1.4+Math.random()*1.2,age:0,max:280+Math.random()*120});}
+function dr(){x.clearRect(0,0,W,H);const c=getComputedStyle(document.documentElement).getPropertyValue("--star").trim();
+for(const o of S){o.p+=o.v;o.x-=o.dx;if(o.x<-10)o.x=W+10;const t=.5+.5*Math.sin(o.p)*Math.sin(o.p*.37+1.3),a=Math.min(1,.12+.88*t*t*(o.b?1.2:1));
+x.fillStyle="rgba("+o.c+","+a+")";x.beginPath();x.arc(o.x,o.y,o.r*(.85+.3*t),0,6.3);x.fill();
+if(o.b){x.save();x.shadowColor="rgba("+o.c+",.9)";x.shadowBlur=8+10*t;x.fill();x.restore();x.strokeStyle="rgba("+o.c+","+a*.6+")";x.lineWidth=.8;const L=o.r*(3+6*t);x.beginPath();x.moveTo(o.x-L,o.y);x.lineTo(o.x+L,o.y);x.moveTo(o.x,o.y-L);x.lineTo(o.x,o.y+L);x.stroke();}}
+const mr=20,q=P<.5?P:1-P,kk=Math.cos(6.2832*q);x.save();x.translate(W-48,74);if(P>=.5)x.scale(-1,1);x.fillStyle="rgba("+c+",.12)";x.beginPath();x.arc(0,0,mr,0,6.3);x.fill();x.shadowColor="rgba("+c+",.7)";x.shadowBlur=24;x.fillStyle="rgba("+c+",.92)";x.beginPath();x.arc(0,0,mr,-1.5708,1.5708,false);x.ellipse(0,0,mr*Math.abs(kk),mr,0,1.5708,kk>=0?-1.5708:4.7124,kk>=0);x.fill();x.restore();
+const f=rm?.3:1;if(MT.length<3&&Math.random()<.006*f)spawn();
+MT=MT.filter(o=>o.age<o.max&&o.x>-300&&o.y<H+300);
+for(const o of MT){o.age++;const al=Math.max(0,Math.min(1,o.age/30,(o.max-o.age)/40)),sp=Math.hypot(o.vx,o.vy),tx=o.x-o.vx/sp*o.l,ty=o.y-o.vy/sp*o.l,g=x.createLinearGradient(o.x,o.y,tx,ty);
+g.addColorStop(0,"rgba(255,236,200,"+al+")");g.addColorStop(.3,"rgba(255,190,130,"+al*.45+")");g.addColorStop(1,"rgba(255,160,110,0)");
+x.strokeStyle=g;x.lineWidth=o.w;x.lineCap="round";x.beginPath();x.moveTo(o.x,o.y);x.lineTo(tx,ty);x.stroke();
+x.save();x.shadowColor="rgba(255,200,140,"+al+")";x.shadowBlur=18;x.fillStyle="rgba(255,244,225,"+al+")";x.beginPath();x.arc(o.x,o.y,o.w*.9+1,0,6.3);x.fill();x.restore();
+if(o.age%2==0)SM.push({x:o.x-o.vx*2+(Math.random()-.5)*3,y:o.y-o.vy*2+(Math.random()-.5)*3,dx:(Math.random()-.5)*.25,dy:-.05-Math.random()*.1,r:1.5,a:al*.13,age:0});
+o.x+=o.vx;o.y+=o.vy;}
+SM=SM.filter(p=>p.age<150);for(const p of SM){p.age++;p.x+=p.dx;p.y+=p.dy;p.r+=.11;x.fillStyle="rgba(200,190,225,"+p.a*(1-p.age/150)+")";x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill();}
+RP=RP.filter(o=>o.r<90);for(const o of RP){o.r+=1.4;x.strokeStyle="rgba("+c+","+(1-o.r/90)*.5+")";x.lineWidth=1;x.beginPath();x.arc(o.x,o.y,o.r,0,6.3);x.stroke();}
+requestAnimationFrame(dr);}dr();
+</script></body></html>
