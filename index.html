@@ -39,13 +39,15 @@ button:active{transform:scale(.97)}
 .inp{display:flex;gap:8px;margin-top:12px}
 input{flex:1;min-width:0;font:16px Inter,system-ui,sans-serif;color:var(--tx);background:transparent;border:1px solid var(--bd);border-radius:999px;padding:11px 16px;outline:none}
 input:focus{border-color:var(--ac)}
-.foot{text-align:center;font:italic 21px "Cormorant Garamond",Georgia,serif;margin-top:30px;color:var(--ac)}
+.foot{text-align:center;font:italic 21px "Cormorant Garamond",Georgia,serif;margin-top:22px;color:var(--ac)}
+.fav{text-align:center;font:italic 21px/1.4 "Cormorant Garamond",Georgia,serif;margin:40px 12px 0;opacity:.92}
+.fav b{display:block;font:500 11px Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-top:8px}
 </style></head><body>
 <div class="mw"></div><canvas id="c"></canvas>
 <div id="env" class="ov on"><div class="ovc"><div class="env">✉</div><p class="msg">Marcos dejó algo del cielo para ti</p><button id="eo">Abrir ✦</button></div></div>
 <div id="toast"></div>
 <main>
-<div class="top"><h1 class="hi" id="hi"></h1><div class="small" id="moon"></div></div>
+<div class="top"><h1 class="hi" id="hi"></h1><p class="fav" style="margin:14px 8px 0;font-size:20px">“Todo lo puedo en Cristo que me fortalece.”<b>Filipenses 4:13</b></p><div class="small" id="bd" style="text-transform:none;letter-spacing:.06em;margin-top:4px"></div></div>
 <div class="card" id="card"></div>
 <div class="row"><button id="bw">Otra palabra</button></div><p class="small" id="lim" style="text-align:center;margin-top:14px;text-transform:none;letter-spacing:.04em;font-size:13px"></p>
 <p class="foot" id="foot"></p>
@@ -112,11 +114,13 @@ const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200);}
 $("hi").textContent="Hola, "+CFG.para;$("foot").textContent="Con cariño, "+CFG.de;
 const P=((((Date.now()/864e5-10962.76)%29.530588853)+29.530588853)%29.530588853)/29.530588853;
-const MN=["Luna nueva","Luna creciente","Cuarto creciente","Luna gibosa creciente","Luna llena","Luna gibosa menguante","Cuarto menguante","Luna menguante"];const mi=Math.round(P*8)%8;
-$("moon").textContent=MN[mi]+" · "+Math.round((1-Math.cos(6.2832*P))/2*100)+"% iluminada";
+const BD=new Date(),isBD=BD.getMonth()==7&&BD.getDate()==19;
+{const t0=new Date(BD.getFullYear(),BD.getMonth(),BD.getDate());let nx=new Date(BD.getFullYear(),7,19);if(nx<t0)nx=new Date(BD.getFullYear()+1,7,19);const dd=Math.round((nx-t0)/864e5);if(dd>0&&dd<=30)$("bd").textContent="🎂 Faltan "+dd+(dd==1?" día":" días")+" para tu cumpleaños";}
+if(isBD){$("hi").textContent="Feliz cumpleaños, "+CFG.para;document.querySelector("#env .msg").textContent="Hoy el cielo se vistió de fiesta para ti 🎂";}
 const MAXD=10;let Q=null;try{Q=JSON.parse(localStorage.getItem("q"))}catch(e){}
 function sv(){try{localStorage.setItem("q",JSON.stringify(Q))}catch(e){}}
-function mkq(n){return{d:day,n,e:mk(day*MAXD+n-1),l:n==1?"Tu mensaje de hoy":"Otra palabra para ti"};}
+const BM=["¡Feliz cumpleaños, "+CFG.para+"! Hoy el cielo entero se viste de fiesta por ti. Gracias por ser quien eres: que este nuevo año te traiga paz, crecimiento y todo lo bonito que mereces.","Todo lo puedo en Cristo que me fortalece.","Filipenses 4:13","Cada año que cumples es una vuelta más al Sol, y tú sigues brillando en cada una.","Hoy cumples años, y la Luna y las estrellas lo saben."];
+function mkq(n){const b=isBD&&n==1;return{d:day,n,e:b?BM:mk(day*MAXD+n-1),l:b?"Feliz cumpleaños ✦":n==1?"Tu mensaje de hoy":"Otra palabra para ti"};}
 if(!Q||Q.d!==day||!(Q.n>=1&&Q.n<=MAXD)){Q=mkq(1);sv();}
 function ui(){show(Q.e,Q.l);const left=MAXD-Q.n;$("bw").style.display=left>0?"":"none";$("lim").textContent=left>0?"Hoy te quedan "+left+(left==1?" palabra más":" palabras más"):"Ya recibiste tus "+MAXD+" palabras de hoy. Vuelve mañana ✦";}
 $("bw").onclick=()=>{if(Q.n>=MAXD)return;Q=mkq(Q.n+1);sv();ui();window.scrollTo({top:0,behavior:"smooth"});};
