@@ -47,7 +47,7 @@ input:focus{border-color:var(--ac)}
 <div id="env" class="ov on"><div class="ovc"><div class="env">✉</div><p class="msg">Marcos dejó algo del cielo para ti</p><button id="eo">Abrir ✦</button></div></div>
 <div id="toast"></div>
 <main>
-<div class="top"><h1 class="hi" id="hi"></h1><p class="fav" style="margin:14px 8px 0;font-size:20px">“Todo lo puedo en Cristo que me fortalece.”<b>Filipenses 4:13</b></p><div class="small" id="bd" style="text-transform:none;letter-spacing:.06em;margin-top:4px"></div></div>
+<div class="top"><div class="small" id="dt" style="margin:0 0 6px;letter-spacing:.14em"></div><h1 class="hi" id="hi"></h1><p class="fav" style="margin:14px 8px 0;font-size:20px">“Todo lo puedo en Cristo que me fortalece.”<b>Filipenses 4:13</b></p><div class="small" id="bd" style="text-transform:none;letter-spacing:.06em;margin-top:4px"></div></div>
 <div class="card" id="card"></div>
 <div class="row"><button id="bw">Otra palabra</button></div><p class="small" id="lim" style="text-align:center;margin-top:14px;text-transform:none;letter-spacing:.04em;font-size:13px"></p>
 <p class="foot" id="foot"></p>
@@ -113,6 +113,9 @@ const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];let tt;
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200);}
 $("hi").textContent="Hola, "+CFG.para;$("foot").textContent="Con cariño, "+CFG.de;
+$("dt").textContent=new Date().toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const EV=[CFG.de+" dejó algo del cielo para ti",CFG.de+" dejó un regalo especial para ti",CFG.de+" tiene algo muy importante que decirte hoy",CFG.de+" te guardó un mensaje entre las estrellas",CFG.de+" pensó en ti y dejó esto para hoy","Hay un mensaje de "+CFG.de+" esperándote",CFG.de+" dejó una luz encendida para ti"];
+document.querySelector("#env .msg").textContent=EV[day%7];
 const P=((((Date.now()/864e5-10962.76)%29.530588853)+29.530588853)%29.530588853)/29.530588853;
 const BD=new Date(),isBD=BD.getMonth()==7&&BD.getDate()==19;
 {const t0=new Date(BD.getFullYear(),BD.getMonth(),BD.getDate());let nx=new Date(BD.getFullYear(),7,19);if(nx<t0)nx=new Date(BD.getFullYear()+1,7,19);const dd=Math.round((nx-t0)/864e5);if(dd>0&&dd<=30)$("bd").textContent="🎂 Faltan "+dd+(dd==1?" día":" días")+" para tu cumpleaños";}
