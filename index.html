@@ -42,9 +42,19 @@ input:focus{border-color:var(--ac)}
 .foot{text-align:center;font:italic 21px "Cormorant Garamond",Georgia,serif;margin-top:22px;color:var(--ac)}
 .fav{text-align:center;font:italic 21px/1.4 "Cormorant Garamond",Georgia,serif;margin:40px 12px 0;opacity:.92}
 .fav b{display:block;font:500 11px Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-top:8px}
+#env .ovc{overflow:visible}
+#eo{position:relative;margin-top:6px;font:500 15px Inter,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#2b1d10;padding:16px 48px;border:0;border-radius:999px;cursor:pointer;background:linear-gradient(110deg,#c9a86a 0%,#f3dcaa 30%,#fff4d8 50%,#f3dcaa 70%,#c9a86a 100%);background-size:250% 100%;box-shadow:0 0 18px rgba(230,197,143,.45),inset 0 0 0 1px rgba(255,255,255,.4);animation:eosh 3.2s linear infinite,eopl 2.4s ease-in-out infinite}
+#eo::before,#eo::after{content:"";position:absolute;inset:0;border-radius:999px;border:1px solid rgba(230,197,143,.7);pointer-events:none;animation:eorg 2.4s ease-out infinite}
+#eo::after{animation-delay:1.2s}
+#eo.go{animation:eobs .8s ease-out forwards}
+@keyframes eosh{to{background-position:-250% 0}}
+@keyframes eopl{0%,100%{transform:scale(1);box-shadow:0 0 16px rgba(230,197,143,.4),inset 0 0 0 1px rgba(255,255,255,.4)}50%{transform:scale(1.06);box-shadow:0 0 36px rgba(230,197,143,.85),inset 0 0 0 1px rgba(255,255,255,.55)}}
+@keyframes eorg{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.7,2.3);opacity:0}}
+@keyframes eobs{to{transform:scale(1.5);opacity:0;filter:blur(3px)}}
+@media (prefers-reduced-motion:reduce){#eo,#eo::before,#eo::after{animation:none}}
 </style></head><body>
 <div class="mw"></div><canvas id="c"></canvas>
-<div id="env" class="ov on"><div class="ovc"><div class="env">✉</div><p class="msg">Marcos dejó algo del cielo para ti</p><button id="eo">Abrir ✦</button></div></div>
+<div id="env" class="ov on"><div class="ovc"><div class="env" id="ei">✉</div><p class="msg">Marcos dejó algo del cielo para ti</p><button id="eo">Abrir</button></div></div>
 <div id="toast"></div>
 <main>
 <div class="top"><div class="small" id="dt" style="margin:0 0 6px;letter-spacing:.14em"></div><h1 class="hi" id="hi"></h1><p class="fav" style="margin:14px 8px 0;font-size:20px">“Todo lo puedo en Cristo que me fortalece.”<b>Filipenses 4:13</b></p><div class="small" id="bd" style="text-transform:none;letter-spacing:.06em;margin-top:4px"></div></div>
@@ -116,6 +126,7 @@ $("hi").textContent="Hola, "+CFG.para;$("foot").textContent="Con cariño, "+CFG.
 $("dt").textContent=new Date().toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 const EV=[CFG.de+" dejó algo del cielo para ti",CFG.de+" dejó un regalo especial para ti",CFG.de+" tiene algo muy importante que decirte hoy",CFG.de+" te guardó un mensaje entre las estrellas",CFG.de+" pensó en ti y dejó esto para hoy","Hay un mensaje de "+CFG.de+" esperándote",CFG.de+" dejó una luz encendida para ti"];
 document.querySelector("#env .msg").textContent=EV[day%7];
+$("ei").textContent=["✉","🌹","⭐"][day%3];
 const P=((((Date.now()/864e5-10962.76)%29.530588853)+29.530588853)%29.530588853)/29.530588853;
 const BD=new Date(),isBD=BD.getMonth()==7&&BD.getDate()==19;
 {const t0=new Date(BD.getFullYear(),BD.getMonth(),BD.getDate());let nx=new Date(BD.getFullYear(),7,19);if(nx<t0)nx=new Date(BD.getFullYear()+1,7,19);const dd=Math.round((nx-t0)/864e5);if(dd>0&&dd<=30)$("bd").textContent="🎂 Faltan "+dd+(dd==1?" día":" días")+" para tu cumpleaños";}
@@ -128,7 +139,7 @@ if(!Q||Q.d!==day||!(Q.n>=1&&Q.n<=MAXD)){Q=mkq(1);sv();}
 function ui(){show(Q.e,Q.l);const left=MAXD-Q.n;$("bw").style.display=left>0?"":"none";$("lim").textContent=left>0?"Hoy te quedan "+left+(left==1?" palabra más":" palabras más"):"Ya recibiste tus "+MAXD+" palabras de hoy. Vuelve mañana ✦";}
 $("bw").onclick=()=>{if(Q.n>=MAXD)return;Q=mkq(Q.n+1);sv();ui();window.scrollTo({top:0,behavior:"smooth"});};
 ui();
-$("eo").onclick=()=>{$("env").classList.remove("on");try{sessionStorage.setItem("op","1")}catch(e){}};
+$("eo").onclick=()=>{$("eo").classList.add("go");$("env").classList.remove("on");try{sessionStorage.setItem("op","1")}catch(e){}};
 try{if(sessionStorage.getItem("op"))$("env").classList.remove("on");}catch(e){}
 const cv=$("c"),x=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let W,H,S=[],MT=[],RP=[],SM=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.floor(W*H/4500),nb=Math.max(14,Math.floor(n/14));
